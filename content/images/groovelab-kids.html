@@ -1,0 +1,1603 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GrooveLab Kids • Φτιάξε τον ρυθμό σου</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#272342;--purple:#6944e9;--line:#e6e3ef;--muted:#6d6885}
+body{margin:0;background:#f8f7ff;color:var(--ink);font:16px "Trebuchet MS",Arial,sans-serif}
+main{width:min(1100px,94%);margin:auto;padding:20px 0 34px}
+button,input{font:inherit;color:inherit}
+button{border:0;background:white;cursor:pointer;font-weight:bold;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border-radius:14px;touch-action:manipulation;transition:transform .1s,background .15s}
+button:hover{filter:brightness(.97)}
+button:active{transform:translateY(2px)}
+button:disabled{opacity:.42;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #302054;outline-offset:3px}
+header,.brand,.actions,.transport,.speed,.examples,.tools,.dialogHead,.choices{display:flex;align-items:center;gap:12px}
+header,.dialogHead{justify-content:space-between}
+.brand{font-size:29px;letter-spacing:-1.3px;font-weight:1000}
+.brand b{color:var(--purple)}
+.brand small{background:#ffda50;letter-spacing:1px;font-size:13px;border-radius:8px;padding:5px 8px;transform:rotate(-6deg)}
+.logo{background:var(--purple);display:flex;align-items:center;justify-content:center;gap:3px;width:43px;height:43px;border-radius:15px;transform:rotate(-6deg)}
+.logo i{height:13px;width:4px;border-radius:9px;background:white}
+.logo i:nth-child(2){height:23px}
+.logo i:nth-child(3){height:30px}
+.logo i:nth-child(4){height:18px}
+.outline{border:1.5px solid var(--line);box-shadow:0 2px 0 #eae7f4}
+.icon{width:21px;height:21px;flex-shrink:0}
+.banner{margin:20px 0;position:relative;display:flex;align-items:center;background:linear-gradient(105deg,#e8e1ff,#f0e9ff 72%,#e1dbff);border-radius:26px;min-height:146px;overflow:hidden;padding:18px 18% 18px 20%}
+#buddy{position:absolute;width:20%;left:0;bottom:-6px;max-height:100%;object-fit:contain}
+#stars{position:absolute;width:18%;right:0;top:50%;transform:translateY(-50%)}
+h1{font-size:clamp(23px,3vw,34px);margin:0 0 8px;letter-spacing:-.7px;line-height:1.15}
+#hint{font-size:18px;margin:0;color:#504574;line-height:1.4;font-weight:500}
+.panel{background:white;border:1px solid var(--line);border-radius:26px;padding:24px 26px;box-shadow:0 6px 0 #eae8f6,0 12px 30px #4e39820b}
+.transport{border-bottom:1px solid var(--line);padding-bottom:22px;gap:24px}
+.primary{color:white;background:var(--purple);box-shadow:0 4px 0 #4e2abb}
+#play{font-size:21px;min-height:54px;width:168px;border-radius:17px}
+#play .icon{width:24px;height:24px}
+#play.running{background:#3a335f;box-shadow:0 4px 0 #211d3b}
+.speed{font-size:16px;font-weight:bold;gap:10px}
+input[type=range]{accent-color:var(--purple);width:clamp(90px,14vw,165px);cursor:pointer}
+output{color:var(--purple);background:#f0ebff;padding:7px 10px;border-radius:10px;min-width:50px;text-align:center}
+.tools{margin-left:auto;gap:8px}
+.tools button{color:#585371;background:#f6f5fb;padding:0 13px}
+#grid{display:grid;grid-template-columns:clamp(148px,17vw,184px) repeat(16,1fr);gap:10px 6px;margin:16px 0 24px;align-items:center}
+.count{text-align:center;color:#8b86a3;font-size:13px;font-weight:bold;line-height:22px;border-radius:7px}
+.count.beat{color:var(--ink);font-size:16px}
+.count.now{background:var(--ink);color:white}
+.group{margin-left:9px}
+.instrument{display:flex;align-items:center;gap:4px}
+.listen{padding:0;gap:9px;font-size:17px;justify-content:flex-start;flex:1}
+.listen canvas{width:43px;height:43px}
+.mute{padding:0;min-height:32px;width:32px;color:#77728e;margin-right:8px}
+.mute[aria-pressed=true]{color:#ce3456;background:#ffe5ed}
+.pad{padding:0;min-height:clamp(44px,5vw,56px);background:var(--pale);border-radius:12px;box-shadow:0 3px 0 var(--light);position:relative}
+.pad.on{background:var(--color);box-shadow:0 3px 0 var(--shade),inset 0 2px 0 #ffffff50}
+.pad.on:after{content:"";width:9px;height:9px;background:#ffffffec;border-radius:50%}
+.pad.note.on:after{display:none}
+.pad.note{font-size:13px;color:white}
+.pad.now{outline:3px solid #3c325f;outline-offset:1px}
+.pad.on.now{filter:brightness(1.13);transform:translateY(-3px)}
+.silent{opacity:.38}
+.examples{border-top:1px solid var(--line);padding-top:20px;gap:10px}
+.examples strong{margin-right:6px}
+.examples button{background:#f4f2fb;font-size:15px}
+.examples button.selected{color:#5935cf;background:#ece6ff;box-shadow:inset 0 0 0 2px #8666f6}
+.examples .icon{color:var(--purple)}
+#save{margin-left:auto;background:#ffe071;box-shadow:0 3px 0 #efbd41;font-size:16px}
+dialog{border:none;border-radius:24px;padding:24px;width:min(460px,92%);color:var(--ink);box-shadow:0 20px 70px #25185840}
+dialog::backdrop{background:#241c4b70}
+h2{font-size:22px;margin:0}
+dialog p,dialog li{line-height:1.5}
+dialog li{margin-bottom:10px}
+.close{padding:0;width:38px;min-height:38px;background:#f2effa;font-size:24px}
+.choices{flex-wrap:wrap;gap:8px}
+.choices button{flex:1;padding:0 8px;height:52px;color:white}
+.choices .erase{color:var(--ink);background:#eeeaf6;flex-basis:100%}
+#name{width:100%;padding:12px;border:2px solid var(--line);border-radius:12px;margin:12px 0}
+#library .primary,#download{width:100%;margin-bottom:12px}
+#saved{max-height:30vh;overflow:auto}
+#saved button{width:100%;margin-top:8px;justify-content:space-between;overflow-wrap:anywhere}
+#message{color:#5d35bc;font-weight:bold}
+#resetBox .choice{width:100%;margin-top:14px;min-height:48px}
+@media(max-width:900px){
+.panel{padding:18px}
+.transport{gap:12px}
+.tools button{padding:0 9px}
+#grid{gap:9px 5px}
+.group{margin-left:5px}
+.listen{font-size:15px;gap:4px}
+.listen canvas{width:36px;height:36px}
+.examples{flex-wrap:wrap}
+.examples strong{width:100%}
+#hint{font-size:16px}
+}
+@media(max-width:740px){
+main{width:96%;padding-top:12px}
+.brand{font-size:22px;gap:6px}
+.brand small{font-size:10px;padding:4px}
+.logo{width:34px;height:34px;border-radius:11px}
+.logo i{width:3px}
+.actions{gap:6px}
+.actions button{padding:0 10px;font-size:13px;min-height:38px}
+.actions button span{display:none}
+.banner{padding:14px 12px 14px 27%;min-height:116px;margin:12px 0;border-radius:19px}
+#buddy{width:28%;left:-1%}
+#stars{display:none}
+h1{font-size:21px}
+#hint{font-size:15px}
+.panel{padding:14px 10px;border-radius:20px}
+.transport{flex-wrap:wrap;gap:14px 8px;padding-bottom:12px}
+#play{width:125px;font-size:18px;min-height:46px}
+.speed{flex:1;justify-content:flex-end;gap:5px;font-size:14px}
+.speed input{width:100%;min-width:50px;max-width:150px}
+.tools{width:100%;justify-content:space-between}
+.tools button{flex:1;font-size:14px;min-height:36px}
+#grid{grid-template-columns:repeat(16,1fr);gap:5px 3px;margin:10px 0 18px}
+#grid>div:first-child{display:none}
+.instrument{grid-column:1/-1;margin-top:5px}
+.listen{flex:0;min-height:32px;gap:7px}
+.listen canvas{width:31px;height:31px}
+.mute{margin:0 0 0 auto;background:#f7f5fb;width:40px}
+.pad{min-height:39px;border-radius:7px}
+.pad.note{font-size:10px;letter-spacing:-.5px}
+.pad.on:after{width:6px;height:6px}
+.pad.now{outline-width:2px;outline-offset:0}
+.group{margin-left:3px}
+.examples{gap:6px;padding-top:14px}
+.examples button{flex:1;padding:0 6px;font-size:14px;gap:5px}
+#save{flex-basis:100%;margin-top:6px}
+}
+
+main{width:min(1160px,96%)}
+.banner{margin:14px 0;min-height:120px;padding-block:12px}
+#buddy{height:100%;width:18%}
+#stars{max-height:100%}
+.panel{padding:16px 22px}
+.transport{padding-bottom:14px;position:sticky;top:0;background:white;z-index:2;padding-top:8px}
+.transport #examples{font-size:15px}
+#grid{grid-template-columns:224px repeat(16,1fr);gap:8px 6px;margin:10px 0 18px}
+.pad{min-height:42px}
+.listen{font-size:15px;gap:6px;min-height:36px}
+.listen canvas{width:37px;height:37px}
+.mute{margin-right:0}
+input.volume[type=range]{width:67px;min-width:0;accent-color:var(--color);cursor:pointer;margin:0 6px 0 0}
+.listen{white-space:nowrap}
+.pad.note.on{flex-direction:column;gap:3px}
+.pad.note.on:before{content:"";height:4px;width:var(--length);background:white;border-radius:4px;order:2}
+.pad.note.on:after{display:none}
+.pad.note.on{color:white}
+.parts,.partButtons,.sequence,.tabs,.durations,.orderEdit{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.parts{padding-top:12px;justify-content:space-between}
+.partButtons button,.sequence button,.tabs button,.durations button,.orderEdit button{background:#f3f1fa;padding:0 12px;min-height:38px;border-radius:11px}
+.partButtons button{width:38px;font-size:17px}
+.partButtons #addPart{width:auto;font-size:15px;background:#eee9ff;color:#5935cf}
+.partButtons button.used:not(.selected){background:#e2faf3;color:#135f52}
+button.selected,.partButtons button.selected{background:var(--purple);color:white}
+.partButtons button.sounding{outline:2px solid #ffb421;outline-offset:2px}
+.sequence{gap:10px}
+#order{color:#5d3acc;background:#eee9ff}
+#order[aria-pressed=true]{background:#e2faf3;color:#135f52}
+#arrange{font-size:14px}
+#examples{background:#eee9ff;color:#5935cf}
+#examples .icon{color:inherit}
+#examplesBox{width:min(630px,94%)}
+.tabs{margin:15px 0}
+.tabs button{flex:1}
+#catalog{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-height:54vh;overflow:auto;padding:3px}
+#catalog button{justify-content:space-between;text-align:left;background:#f6f4ff;padding:10px 12px}
+#catalog small{color:#70658d;font-weight:normal}
+.durations{margin:10px 0 16px}
+.durations button{flex:1;flex-direction:column;gap:6px;padding:8px 3px}
+.durations i{height:5px;border-radius:3px;background:currentColor}
+.choices{display:grid;grid-template-columns:repeat(5,1fr)}
+.choices .erase{grid-column:1/-1}
+.orderEdit{margin:14px 0}
+#chain{display:flex;flex-wrap:wrap;gap:8px;min-height:48px}
+#chain button{background:#e9e3ff;color:#5731c4}
+#chain button:after{content:"×";font-weight:normal}
+#applyOrder{width:100%;margin-top:12px}
+#copyPart{width:100%;margin-top:12px}
+#save{margin-left:auto}
+.examples{padding-top:14px}
+@media(max-width:980px){
+.transport{gap:10px}
+.transport .tools button{padding:0 9px;font-size:14px}
+#play{width:140px}
+#grid{grid-template-columns:200px repeat(16,1fr);gap:8px 4px}
+.panel{padding:14px}
+.listen{font-size:14px;gap:4px}
+.listen canvas{width:32px;height:32px}
+input.volume[type=range]{width:55px}
+.pad.note{font-size:11px}
+.group{margin-left:4px}
+}
+@media(max-width:890px){
+.transport{flex-wrap:wrap}
+.tools{width:100%;justify-content:space-between}
+.tools button{flex:1}
+#grid{grid-template-columns:repeat(16,1fr);gap:5px 4px}
+#grid>div:first-child{display:none}
+.instrument{grid-column:1/-1;margin-top:3px}
+.listen{flex:0;gap:7px}
+input.volume[type=range]{margin-left:auto;width:110px}
+.mute{margin-left:4px}
+.parts{gap:12px}
+.sequence{flex:1;justify-content:flex-end}
+.examples{flex-wrap:wrap}
+}
+@media(max-width:650px){
+#grid{grid-template-columns:repeat(8,1fr)}
+.count{display:none}
+.pad[data-step="9"]{margin-top:5px}
+.pad:empty:after{content:attr(data-step);width:auto;height:auto;background:none;font-size:13px;color:#625b7a}
+.pad.on:empty:after{color:#241b44}
+.pad.note{font-size:12px}
+.parts{justify-content:center}
+.partButtons{width:100%;justify-content:center}
+.sequence{justify-content:center;gap:6px}
+.sequence button{font-size:14px;padding:0 9px}
+#order{max-width:100%;overflow-wrap:anywhere}
+.panel{padding:12px 10px}
+#buddy{width:28%}
+#catalog{grid-template-columns:1fr}
+.transport #examples{flex:1}
+.transport .tools{gap:5px}
+.transport .tools button{font-size:13px;padding:0 6px;gap:4px}
+.transport .tools .icon{width:17px}
+.examples button[data-style]{flex:1}
+#save{flex-basis:100%}
+dialog{padding:18px}
+}
+@media(max-width:370px){
+.transport .tools .icon{display:none}
+.transport .tools button{font-size:12px;padding:0 4px}
+.transport .tools{gap:4px}
+}
+
+
+[hidden]{display:none!important}
+#pagePicker{display:flex;align-items:center;gap:8px;font-weight:bold}
+#pagePicker button{background:#eee9ff;color:var(--purple);font-size:24px;padding:0 12px;min-height:36px}
+#pageNumber{white-space:nowrap;min-width:52px;text-align:center}
+#source{font-size:13px;color:var(--muted)}
+.tabs button{font-size:14px;padding:7px;min-height:44px}
+#catalog button{gap:4px}
+#catalog small{font-size:12px}
+#notes,#arrangement{max-height:85vh}
+#morePitches summary{cursor:pointer;padding:12px 0;color:var(--purple);font-weight:bold}
+#extraPitches{max-height:23vh;overflow:auto;gap:5px}
+#extraPitches button{font-size:12px;min-height:34px;height:36px;padding:0 2px}
+.durations{display:grid;grid-template-columns:repeat(4,1fr)}
+#grid{grid-template-columns:224px repeat(var(--steps),minmax(0,1fr))}
+#meter,#groups{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#meter{margin-top:14px;font-size:15px}
+#meter strong{margin-right:12px}
+#groups span{background:var(--purple);color:white;min-width:30px;text-align:center;padding:5px 8px;border-radius:8px;font-weight:bold}
+#groups span+span{margin-left:14px;position:relative}
+#groups span+span:before{content:"+";position:absolute;left:-16px;color:var(--ink)}
+#grid.greek .count.beat:not(.now){color:var(--accent)}
+#grid.greek .pad{border-top:3px solid var(--accent)}
+#grid.greek .pad:not(.on){box-shadow:0 2px 0 var(--light)}
+#groups span.sounding{outline:2px solid var(--ink);outline-offset:2px}
+#compare{display:flex;gap:6px;align-items:center;margin-left:auto}
+#compare button{background:#f3f1fa;font-size:14px;min-height:36px;padding:0 12px}
+#compare button.selected{background:var(--purple);color:white}
+#catalog .greekLink{background:#eee9ff;color:var(--purple)}
+@media(max-width:980px){#grid{grid-template-columns:200px repeat(var(--steps),minmax(0,1fr))}}
+@media(max-width:890px){#grid{grid-template-columns:repeat(var(--steps),minmax(0,1fr))}}
+@media(max-width:800px){.tabs{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:730px){
+#grid{grid-template-columns:repeat(var(--columns),minmax(0,1fr))}
+.count{display:none}
+.pad.second{grid-column:1;margin-top:5px}
+}
+
+@media(max-width:650px){
+#grid{grid-template-columns:repeat(var(--columns),minmax(0,1fr))}
+.pad[data-step="9"]:not(.second){margin-top:0}
+#meter{font-size:14px}
+#meter strong{width:100%}
+#grid.greek .pad.note{font-size:10px}
+#pagePicker{flex-wrap:wrap;justify-content:center}
+#tuneTitle{text-align:center;width:100%}
+.tabs button{font-size:13px;padding:5px}
+#source{font-size:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><div class="logo"><i></i><i></i><i></i><i></i><i></i></div><div>Groove<b>Lab</b></div><small>KIDS</small></div>
+<div class="actions">
+<button class="outline" id="open" aria-label="Τα κομμάτια μου"><i data-icon="folder"></i><span>Τα κομμάτια μου</span></button>
+<button class="outline" id="help" aria-label="Βοήθεια"><i data-icon="help"></i><span>Βοήθεια</span></button>
+</div>
+</header>
+<section class="banner">
+<canvas id="buddy" width="440" height="320" aria-hidden="true"></canvas>
+<div aria-live="polite"><h1 id="title">Φτιάξε τον ρυθμό σου!</h1><p id="hint">Πάτα <b>Παίξε</b> για να ακούσεις τον ρυθμό. Μετά πάτα ένα κουτάκι για να τον αλλάξεις!</p></div>
+<canvas id="stars" width="390" height="280" aria-hidden="true"></canvas>
+</section>
+<section class="panel">
+<div class="transport">
+<button id="play" class="primary"></button>
+<label class="speed">Ταχύτητα <input id="tempo" type="range" min="65" max="165" value="108"><output id="rate">108</output></label>
+<div class="tools">
+<button id="examples"><i data-icon="music"></i>Παραδείγματα</button>
+<button id="undo" disabled><i data-icon="undo"></i>Αναίρεση</button>
+<button id="clear" title="Ξεκίνα νέο κομμάτι ή καθάρισε ένα μέρος"><i data-icon="trash"></i>Καθάρισμα</button>
+</div>
+</div>
+<div class="parts">
+<div class="partButtons"><strong>Μέρος</strong><button id="addPart">+ Μέρος</button></div>
+<div id="pagePicker" hidden>
+<strong id="tuneTitle"></strong>
+<button id="previous" aria-label="Προηγούμενο μέρος">‹</button>
+<span id="pageNumber"></span>
+<button id="next" aria-label="Επόμενο μέρος">›</button>
+</div>
+<div class="sequence"><a id="source" target="_blank" rel="noopener" hidden></a><button id="order">Όλα μαζί</button><button id="arrange">Αλλαγή σειράς</button></div>
+</div>
+<div id="meter" hidden>
+<strong id="meterName"></strong><span>Μέτρα</span><div id="groups"></div>
+<div id="compare" hidden><button id="sparse">Α · Απλό</button><button id="fuller">Β · Με στολίδια</button><button id="withMelody">Με μελωδία</button></div>
+</div>
+<div id="grid" aria-label="Ρυθμός"></div>
+<div class="examples">
+<strong>Γρήγορη επιλογή</strong>
+<button data-style="0"><i data-icon="music"></i>Ποπ</button>
+<button data-style="1"><i data-icon="bolt"></i>Ροκ</button>
+<button data-style="2"><i data-icon="spark"></i>Χορός</button>
+<button id="save"><i data-icon="save"></i>Αποθήκευση</button>
+</div>
+</section>
+</main>
+<dialog id="resetBox">
+<div class="dialogHead"><h2>Τι θέλεις να καθαρίσεις;</h2><button class="close" aria-label="Κλείσιμο">×</button></div>
+<button id="newSong" class="choice primary">Νέο κομμάτι</button>
+<p>Ξεκίνα από την αρχή με όλα τα κουτάκια άδεια.</p>
+<button id="clearPart" class="choice outline"></button>
+<p>Με την <b>Αναίρεση</b> μπορείς να γυρίσεις πίσω.</p>
+</dialog>
+<dialog id="notes">
+<div class="dialogHead"><h2>Διάλεξε μια νότα</h2><button class="close" aria-label="Κλείσιμο">×</button></div>
+<p>Πόσα βήματα να κρατήσει η νότα;</p>
+<div class="durations"></div>
+<p>Πάτα τη νότα που θέλεις να ακούσεις.</p>
+<div class="choices"></div>
+<details id="morePitches"><summary>Περισσότερες νότες</summary><div class="choices" id="extraPitches"></div></details>
+<button id="erase" class="outline" style="width:100%;margin-top:16px">Σβήσε τη νότα</button>
+</dialog>
+<dialog id="examplesBox">
+<div class="dialogHead"><h2>Διάλεξε τι θα παίξεις</h2><button class="close" aria-label="Κλείσιμο">×</button></div>
+<div class="tabs"><button id="greek">Ελληνικά (26)</button><button id="beats">Σκέτα beats (24)</button><button id="songs">Κομμάτια (16)</button><button id="familiar">Γνωστά (22)</button></div>
+<div id="catalog"></div>
+</dialog>
+<dialog id="arrangement">
+<div class="dialogHead"><h2>Με ποια σειρά;</h2><button class="close" aria-label="Κλείσιμο">×</button></div>
+<p>Πάτα το + για να προσθέσεις ένα μέρος. Πάτα το × για να το βγάλεις.</p>
+<div id="chain"></div>
+<div class="orderEdit"></div>
+<button id="applyOrder" class="primary">Έτοιμη η σειρά!</button>
+<button id="copyPart" class="outline"></button>
+</dialog>
+<dialog id="helpBox">
+<div class="dialogHead"><h2>Πώς παίζω;</h2><button class="close" aria-label="Κλείσιμο">×</button></div>
+<ol>
+<li>Πάτα <b>Παίξε</b>. Το πλαίσιο δείχνει ποιο κουτάκι ακούς.</li>
+<li>Πάτα ένα κουτάκι στα τύμπανα για να βάλεις ήχο. Πάτα το ξανά για να τον σβήσεις.</li>
+<li>Στο <b>Μπάσο</b> και στη <b>Μελωδία</b> διάλεξε πόσα βήματα κρατάει ο ήχος και μετά πάτα μια νότα. Πάτα ξανά το κουτάκι για να την αλλάξεις ή να τη σβήσεις.</li>
+<li>Σύρε τη χρωματιστή μπάρα δίπλα στο όργανο για να αλλάξεις την ένταση. Πάτα το ηχείο για να κλείσεις τον ήχο.</li>
+<li>Πάτα ένα γράμμα για να παίξεις ένα μέρος. Πάτα <b>+ Μέρος</b> για να προσθέσεις ένα άδειο μέρος στο τέλος. Με την <b>Αλλαγή σειράς</b> μπορείς να επαναλάβεις ένα μέρος. Πάτα <b>Όλα μαζί</b> για να τα ακούσεις.</li>
+<li>Πάτα <b>Καθάρισμα</b> και μετά <b>Νέο κομμάτι</b> για να ξεκινήσεις από την αρχή. Μπορείς επίσης να καθαρίσεις μόνο το μέρος που βλέπεις. Με την <b>Αναίρεση</b> γυρνάς πίσω.</li>
+<li>Στα <b>Παραδείγματα</b> θα βρεις ρυθμούς και κομμάτια για να τα αλλάξεις όπως θέλεις.</li>
+</ol>
+</dialog>
+<dialog id="library">
+<div class="dialogHead"><h2>Τα κομμάτια μου</h2><button class="close" aria-label="Κλείσιμο">×</button></div>
+<form id="store">
+<label>Πώς λέγεται το κομμάτι σου;<input id="name" maxlength="40" required></label>
+<button class="primary">Αποθήκευση εδώ</button>
+</form>
+<button class="outline" id="download"><i data-icon="music"></i>Κατέβασε το κομμάτι μου (WAV)</button>
+<div id="message" role="status"></div>
+<div id="saved"></div>
+</dialog>
+<script>
+"use strict";
+const $ = selector => document.querySelector(selector);
+const icons = {
+ play:'<path fill="currentColor" d="M5 3Q5 1 7 2L22 11Q24 12 22 13L7 22Q5 23 5 21Z"/>',
+ stop:'<rect x="3" y="3" width="18" height="18" rx="4" fill="currentColor"/>',
+ folder:'<path d="M2 6Q2 4 4 4H9L12 7H20Q22 7 22 9V18Q22 20 20 20H4Q2 20 2 18Z"/>',
+ help:'<circle cx="12" cy="12" r="10"/><path d="M9 9C9 4 17 6 15 10Q14 11 12 12V14M12 17V17.2"/>',
+ undo:'<path d="M8 5L3 10L8 15M3 10H15A5 5 0 0 1 15 20H12"/>',
+ trash:'<path d="M3 6H21M9 6V3H15V6M5 6L6 21H18L19 6M10 10V17M14 10V17"/>',
+ sound:'<path d="M3 9H7L12 5V19L7 15H3ZM16 9Q19 12 16 15M19 6Q24 12 19 18"/>',
+ off:'<path d="M3 9H7L12 5V19L7 15H3ZM16 10L21 15M21 10L16 15"/>',
+ music:'<path d="M9 17V6L20 3V14M9 10L20 7"/><circle cx="6" cy="17" r="3" fill="currentColor"/><circle cx="17" cy="14" r="3" fill="currentColor"/>',
+ bolt:'<path d="M14 2L4 14H11L10 22L20 10H13Z" fill="currentColor"/>',
+ spark:'<path d="M11 3Q12 11 19 12Q12 13 11 21Q10 13 3 12Q10 11 11 3ZM20 2V7M17.5 4.5H22.5"/>',
+ save:'<path d="M4 3H17L21 7V21H4ZM8 3V9H16V3M8 21V14H17V21"/>'
+};
+function icon(key){
+ return '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+icons[key]+'</svg>';
+}
+document.querySelectorAll('[data-icon]').forEach(node=>node.outerHTML=icon(node.dataset.icon));
+// Original illustrations for the robot and the instrument buttons.
+function drawing(canvas,scale=1){
+ const ctx=canvas.getContext('2d');
+ ctx.scale(scale,scale);
+ ctx.lineCap=ctx.lineJoin='round';
+ function paint(fill,stroke,width=4){
+  if(fill){ctx.fillStyle=fill;ctx.fill()}
+  if(stroke){ctx.lineWidth=width;ctx.strokeStyle=stroke;ctx.stroke()}
+ }
+ function box(x,y,w,h,r,fill,stroke,width){
+  ctx.beginPath();ctx.roundRect(x,y,w,h,r);paint(fill,stroke,width);
+ }
+ function oval(x,y,w,h,fill,stroke,width){
+  ctx.beginPath();ctx.ellipse(x,y,w,h,0,0,Math.PI*2);paint(fill,stroke,width);
+ }
+ function path(d,fill,stroke,width){
+  const shape=new Path2D(d);
+  if(fill){ctx.fillStyle=fill;ctx.fill(shape)}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke(shape)}
+ }
+ return {ctx,box,oval,path};
+}
+const ink='#30244c', gold='#ffcf43', violet='#7952e9', pink='#ff677e';
+function decorate(){
+ const {ctx,box,oval,path}=drawing($('#buddy'));
+ ctx.translate(220,165);ctx.rotate(-.08);ctx.translate(-220,-153);
+ path('M203 77L182 25',null,ink,10);
+ oval(180,26,17,17,gold,ink,6);
+ path('M103 153C100 3 336 3 337 153',null,ink,36);
+ path('M103 153C100 3 336 3 337 153',null,violet,22);
+ box(142,241,158,132,52,violet,ink,7);
+ box(174,280,96,55,18,'#ece8ff',ink,6);
+ for(let i=0;i<5;i++){
+  const h=[13,25,33,19,10][i];
+  box(187+i*14,305-h/2,9,h,5,[pink,gold,violet,'#20caba',pink][i]);
+ }
+ box(78,133,66,100,26,gold,ink,7);
+ box(299,133,66,100,26,gold,ink,7);
+ box(64,150,30,66,14,pink,ink,6);
+ box(349,150,30,66,14,pink,ink,6);
+ box(108,74,225,183,66,'#fff',ink,7);
+ box(122,98,197,143,50,'#c6bcff');
+ box(126,94,189,136,47,ink);
+ path('M157 154Q172 119 188 154M252 154Q268 119 284 154',null,'#65f6e1',11);
+ oval(159,180,15,8,pink);oval(281,180,15,8,pink);
+ path('M197 175Q221 181 245 175Q241 211 221 211Q201 211 197 175Z','white');
+ path('M206 203Q220 191 235 203Q221 218 206 203',pink);
+ path('M137 102Q147 88 168 88',null,'#eee8ff',7);
+ path('M128 279L98 252M313 279L340 251',null,ink,23);
+ oval(90,246,26,25,'white',ink,6);oval(349,244,26,25,'white',ink,6);
+ path('M38 116L17 103M54 91L41 69M385 92L405 67M399 114L424 103',null,violet,9);
+ const art=drawing($('#stars'));
+ function star(x,y,r,color){
+  art.ctx.save();art.ctx.translate(x,y);art.ctx.scale(r,r);
+  art.path('M0 -1Q.15 -.15 1 0Q.15 .15 0 1Q-.15 .15 -1 0Q-.15 -.15 0 -1',color);
+  art.ctx.restore();
+ }
+ star(62,107,31,gold);star(299,216,37,pink);star(310,55,23,'#26c9b3');star(42,210,14,violet);
+ art.ctx.translate(182,129);art.ctx.rotate(.28);
+ art.path('M-42 47V-55L68 -87V16M-42 -34L68 -66',null,violet,19);
+ art.oval(-65,48,34,25,violet);art.oval(45,17,34,25,violet);
+}
+decorate();
+function instrument(canvas,row){
+ const {ctx,box,oval,path}=drawing(canvas,2);
+ ctx.translate(32,32);ctx.rotate(-.18);ctx.translate(-32,-32);
+ if(row===0){
+  oval(36,31,24,24,pink,ink,3);oval(28,32,23,23,'#ffb0ac',ink,3);
+  oval(28,32,18,18,'white',ink,2);oval(35,38,5,5,ink);
+  path('M15 30Q17 21 24 20',null,pink,3);
+ }else if(row===1){
+  box(7,28,50,21,8,gold,ink,3);oval(32,29,25,10,'#fff7db',ink,3);
+  path('M12 37L21 48L31 39L41 48L51 37',null,ink,2);
+  path('M10 7L42 28M54 7L23 28',null,ink,6);
+  path('M10 7L42 28M54 7L23 28',null,'#e49b52',3);
+ }else if(row===2){
+  path('M32 9V56M22 56H42',null,ink,4);
+  for(const y of [32,21]){
+   oval(32,y,28,8,gold,ink,3);oval(32,y-4,10,5,'#fff2a1',ink,2);
+  }
+  path('M10 10L6 5M52 11L57 6',null,'#15b4a1',4);
+ }else if(row===bass){
+  path('M32 33L52 7L59 13L38 39Z','#ffcf64',ink,3);
+  path('M29 24Q39 23 32 34Q31 40 39 36Q49 32 46 43Q41 58 26 59Q7 60 6 46Q3 35 15 32Q22 31 21 27Q21 23 29 24Z','#52b2ff',ink,3);
+  oval(24,43,7,7,ink);path('M18 51L55 11',null,'white',2);
+ }else if(row===3){
+  for(const x of [18,43]){
+   ctx.save();ctx.translate(x,31);ctx.rotate(x===18?.42:-.42);
+   box(-10,-19,20,37,9,'#ffb676',ink,3);
+   for(const dx of [-5,0,5])path('M'+dx+' -17V-4',null,ink,2);
+   ctx.restore();
+  }
+  path('M32 6V1M20 6L16 2M44 6L48 2',null,pink,3);
+ }else if(row===4){
+  box(9,17,46,37,9,'#ee79b6',ink,3);
+  oval(32,18,23,9,'white',ink,3);
+  path('M10 44H54M18 29V44M46 29V44',null,ink,3);
+ }else if(row===5){
+  box(26,30,12,29,6,gold,ink,3);
+  oval(32,21,17,19,'#aedf52',ink,3);
+  path('M15 22L24 15L32 22L40 15L49 22',null,ink,3);
+ }else if(row===6){
+  box(8,21,47,19,6,'#65d6e5',ink,3);
+  box(12,7,9,47,4,gold,ink,3);
+  path('M29 27H49',null,ink,3);
+ }else if(row===7){
+  path('M32 12V55M18 55H46',null,ink,4);
+  oval(32,26,29,9,gold,ink,3);
+  oval(32,21,11,6,'#fff2a1',ink,2);
+  path('M9 10L4 5M52 11L57 6M32 7V2',null,pink,4);
+ }else{
+  box(4,13,56,40,8,violet,ink,3);
+  for(let i=0;i<5;i++)box(9+i*9.5,23,9,25,2,'white',ink,1.5);
+  for(const x of [15,25,44])box(x,22,6,16,2,ink);
+  oval(13,18,2,2,gold);
+ }
+}
+const names=['Μπότα','Ταμπούρο','Πιατίνι','Παλαμάκια','Τομ','Σέικερ','Κλακέτα','Κρας','Μπάσο','Μελωδία'];
+const bass=names.length-2, melody=bass+1;
+const colors=[
+ ['#ff6477','#df4059','#ffedf0','#f7d8df'],
+ ['#ffbc33','#d69610','#fff5da','#f7e7bf'],
+ ['#22c7ae','#079f8a','#e0f9f4','#c1ece5'],
+ ['#ff8b43','#db6526','#fff0e4','#fbdac5'],
+ ['#e870b9','#c34795','#fceaf6','#efd0e6'],
+ ['#9acf3a','#7aa923','#f0f9df','#d8eabe'],
+ ['#49bfcf','#168d9f','#e3f7fa','#c8ebf0'],
+ ['#f69d38','#cc7523','#fff3dc','#f9e3be'],
+ ['#4499ff','#2476db','#e8f2ff','#cfe3fc'],
+ ['#9762ef','#7844cf','#f2eaff','#e3d6fa']
+];
+// Melodic themes from public-domain printed scores. A letter gives the pitch,
+// a capital raises it by an octave, "-" lowers it, and the number counts steps.
+const scoreSources={
+ arion:['Α. Ρεμαντάς και Π. Δ. Ζαχαρίας, Αρίων (1917), αρ. 29, σ. 23','https://kounadisomeka.aegean.gr/files/original/5f0333dd7a35641f28cc58dd340cc087.pdf#page=2'],
+ hymn:['A. P. Berggreen, Folke-Sange og Melodier, τόμ. 10 (1870), αρ. 34, σ. 62–63','https://vmirror.imslp.org/files/imglnks/usimg/f/fe/IMSLP397214-PMLP641979-berggreen_folke_sange_og_melodier_10_udenfor_europa_1870.pdf#page=186'],
+ greek:['L.-A. Bourgault-Ducoudray, Trente mélodies populaires de Grèce & d’Orient, 4η έκδ. (1890)','https://urresearch.rochester.edu/institutionalPublicationPublicView.action?institutionalItemId=23315&versionNumber=1'],
+ english:['Alfred Moffat, Our Old Nursery Rhymes, Augener (1911)','https://www.gutenberg.org/cache/epub/61009/pg61009-images.html'],
+ french:['Ch. M. Widor, Vieilles chansons pour les petits enfants (1883)','https://www.gutenberg.org/cache/epub/42711/pg42711-images.html'],
+ bells:['J. Pierpont, The One Horse Open Sleigh, Oliver Ditson (1857), σ. 4–5','https://www.loc.gov/item/2023812429/'],
+ joy:['L. van Beethoven, Συμφωνία αρ. 9, Breitkopf & Härtel (1864), B.9, IV','https://imslp.org/wiki/Symphony_No.9,_Op.125_(Beethoven,_Ludwig_van)'],
+ elise:['L. van Beethoven, Für Elise, Thirty-two Sonatinas and Rondos, G. Schirmer (1902), σ. 130','https://s9.imslp.org/files/imglnks/usimg/0/0b/IMSLP344491-SIBLEY1802.22615.3243-39087012343309score.pdf#page=132'],
+ mozart:['W. A. Mozart, Eine kleine Nachtmusik, C. F. Peters, αρ. 3957 (περ. 1930), σ. 2','https://s9.imslp.org/files/imglnks/usimg/e/e9/IMSLP61339-PMLP05176-mozart-wolfang-amadeus_k525_nachtmusik_singer_piano-2-hands.pdf#page=2'],
+ turca:['W. A. Mozart, Trois Sonates, Artaria (περ. 1784), αρ. 47, σ. 22','https://vmirror.imslp.org/files/imglnks/usimg/2/27/IMSLP292670-PMLP01845-Mozart_-_Trois_Sonates_-K330-332-.pdf#page=20'],
+ grieg:['E. Grieg, Peer Gynt, Klavierwerke III, C. F. Peters (1907), σ. 81, 92','https://s9.imslp.org/files/imglnks/usimg/4/43/IMSLP88819-PMLP02533-Grieg_Klavierwerke_Band_3_Peters_Op_46_filter.pdf'],
+ brahms:['J. Brahms, Wiegenlied, Breitkopf & Härtel (1926–27), J.B. 148, σ. 14','https://ks15.imslp.org/files/imglnks/usimg/a/a0/IMSLP81910-PMLP22223-Brahms_Werke_Band_24_Breitkopf_JB_148_Op_49_filter.pdf#page=10']
+};
+const familiar=[
+ ['Χορός Καλαματιανός','Αρίων · 1917',130,14,'arion',
+  'g4 g2 g4 g4 a4 b2 C4 b2 a2 g4 a2 Bb2 a2 g2 f2 e2 d2 e2 c4 c4 '+
+  'g4 g2 g4 g4 a4 b2 C4 b2 a2 g4 a2 Bb2 a2 g2 f2 e2 d2 e2 c4 c4 '+
+  'd4 d2 d4 g2 f2 e2 d2 e2 c4 c4 d4 d2 d4 g2 f2 e2 d2 e2 c4 c4'],
+ ['Ύμνος εις την Ελευθερίαν','Μάντζαρος',106,12,'hymn',
+  'r8 b3 C1 D7 C1 b3 C1 D4 b4 C3 D1 E7 E1 F#3 F#1 G6 r2 a3 b1 C7 b1 a3 b1 C4 a4 D3 D1 F#7 E1 D3 C1 b6 r2 b3 b1 E7 G1 F#3 D#1 E4 b4 b3 b1 E7 G1 F#3 D#1 E8 D3 D1 D4 F#4 D3 D1 D4 G4 D3 D1 D4 F#3 D1 E3 F#1 G8 G3 F#1 F#4 E4 E3 D1 D4 C4 D3 D1 C7 a1 b3 g1 g8 r4'],
+ ['Κλέφτες ήλθαν στα βουνά','Σμύρνη',130,16,'greek',
+  'C4 C4 C2 b2 b1 a1 g2 C4 C6 b2 b2 a2 g6 r2 C6 C2 b4 a2 g2 C4 C6 b2 b2 a2 g6 r2 C6 C2 b4 a2 g2 C4 C6 b2 b2 a2 g10 r6',16],
+ ['Αν πεθάνω','Σμύρνη',92,16,'greek',
+  'C3 E1 F2 E1 D1 C3 E1 D1 C1 C1 Bb1 Bb1 C1 D1 E1 F2 E1 D1 C1 Bb1 C1 Bb1 Bb2 r2 C3 E1 F2 E1 D1 C3 E1 D1 C1 C1 Bb1 Bb1 C1 D1 E1 F2 E1 D1 C1 Bb1 C1 Bb1 Bb2 r2',10],
+ ['Φεγγαράκι μου λαμπρό','Twinkle',104,16,'english',
+  'c4 c4 g4 g4 a4 a4 g8 f4 f4 e4 e4 d4 d4 c8 g4 g4 f4 f4 e4 e4 d8 g4 g4 f4 f4 e4 e4 d8 c4 c4 g4 g4 a4 a4 g8 f4 f4 e4 e4 d4 d4 c8',47],
+ ['Αδελφέ Ιάκωβε','Frère Jacques',112,16,'french',
+  'c4 d4 e4 c4 c4 d4 e4 c4 e4 f4 g8 e4 f4 g8 g2 a2 g2 f2 e4 c4 g2 a2 g2 f2 e4 c4 c4 g-4 c8 c4 g-4 c8',18],
+ ['Τρία ποντικάκια','Three Blind Mice',98,12,'english',
+  'b6 a6 g10 r2 b6 a4 b2 g10 b2 D4 D2 C2 b2 C2 D4 b2 b4 D2 D2 D2 D2 C2 b2 C2 D4 b2 b4 D2 D2 D2 D2 C2 b2 C2 D2 D2 D2 C4 b2 b6 a6 g10 r2',15],
+ ['Γύρω από τη μουριά','Mulberry Bush',118,12,'english',
+  'g2 g2 g2 g4 b2 D4 b2 g4 a2 b4 b2 b4 a2 a4 g2 f#6 g2 g2 g2 g4 b2 D4 b2 g4 g1 g1 a4 a2 e2 f#2 f#2 g6 g4 r2',17],
+ ['Yankee Doodle','Αμερική',116,16,'english',
+  'f2 f2 g2 a2 f2 a2 g2 c2 f2 f2 g2 a2 f4 e2 c2 f2 f2 g2 a2 Bb2 a2 g2 f2 e2 c2 d2 e2 f4 f4 d2 e2 d2 c2 d2 e2 f4 c2 d2 c2 Bb-2 a-4 c4 d2 e2 d2 c2 d2 e2 f2 d2 c2 f2 e2 g2 f4 f4',45],
+ ['Baa Baa Black Sheep','Αγγλία',100,16,'english',
+  'c4 c4 g4 g4 a2 a2 a2 a2 g8 f4 f2 f2 e4 e4 d4 d4 c8 g4 g2 g2 f4 f2 f2 e4 e2 e2 d6 d2 g4 g2 g2 f2 f2 f2 f2 e4 e2 e2 d8',29],
+ ['Mary Had a Little Lamb','Αγγλία',108,16,'english',
+  'e2 d2 c2 d2 e1 d1 c2 c2 c2 d2 e2 g2 e2 c4 d2 c2 e2 d2 c2 d2 e1 d1 c2 d2 e2 g2 e2 d2 c2 d4 r4',7],
+ ['Au clair de la lune','Γαλλία',92,16,'french',
+  'c4 c4 c4 d4 e8 d8 c4 e4 d4 d4 c8 r8 c4 c4 c4 d4 e8 d8 c4 e4 d4 d4 c8 r8 d4 d4 d4 d4 a-8 a-8 d4 c4 b-4 a-4 g-16 c4 c4 c4 d4 e8 d8 c4 e4 d4 d4 c8 r8',6],
+ ['Sur le pont d’Avignon','Γαλλία',114,16,'french',
+  'g2 g2 g4 a2 b2 C4 D2 D2 E2 C2 D2 b2 C4 r2 g2 g2 g4 a2 b2 C4 D2 D2 E2 C2 D2 b2 C4 r14',14],
+ ['Papa, les petits bateaux','Γαλλία',108,16,'french',
+  'r4 a2 a2 a2 g2 f2 e2 d2 d2 f2 a2 g2 f2 e2 f2 g4 e2 e2 f2 a2 g2 f2 e2 d2 d2 f2 a2 g2 f2 e2 f2 d4 r10',30],
+ ['Jingle Bells','Pierpont',122,16,'bells',
+  'e2 e2 e4 e2 e2 e4 e2 g2 c3 d1 e8 f2 f2 f3 f1 f2 e2 e2 e1 e1 e2 d2 d2 e2 d4 g4 e2 e2 e4 e2 e2 e4 e2 g2 c3 d1 e8 f2 f2 f3 f1 f2 e2 e2 e1 e1 g2 g2 f2 d2 c8'],
+ ['Ωδή στη χαρά','Μπετόβεν',112,16,'joy',
+  'e4 e4 f4 g4 g4 f4 e4 d4 c4 c4 d4 e4 e6 d2 d8 e4 e4 f4 g4 g4 f4 e4 d4 c4 c4 d4 e4 d6 c2 c8 d4 d4 e4 c4 d4 e2 f2 e4 c4 d4 e2 f2 e4 d4 c4 d4 g-8 e4 e4 f4 g4 g4 f4 e4 d4 c4 c4 d4 e4 d6 c2 c8'],
+ ['Για την Ελίζα','Μπετόβεν',128,12,'elise',
+  'r10 E1 D#1 E1 D#1 E1 b1 D1 C1 a6 c2 e2 a2 b6 e2 g#2 b2 C6 e2 E2 D#2 E1 D#1 E1 b1 D1 C1 a6 c2 e2 a2 b6 e2 C2 b2 a6 r6'],
+ ['Μικρή νυχτερινή μουσική','Μότσαρτ',120,16,'mozart',
+  'g4 r2 d2 g4 r2 d2 g2 d2 g2 b2 D4 r4 C4 r2 a2 C4 r2 a2 C2 a2 f#2 a2 d4 r4 g3 b1 D8 b2 g2 f#3 a1 D8 a2 f#2 g3 b1 D8 b2 g2 f#3 a1 D8 a2 f#2'],
+ ['Τούρκικο εμβατήριο','Μότσαρτ',116,16,'turca',
+  'b1 a1 g#1 a1 C2 r2 D1 C1 b1 C1 E2 r2 F1 E1 D#1 E1 B1 A1 G#1 A1 B1 A1 G#1 A1 C4 A2 C2 B1 A1 G#1 A1 B2 A2 G#2 A2 B1 A1 G#1 A1 B2 A2 G#2 A2 B1 A1 G#1 A1 G2 F2 E2 D2 C4 r4'],
+ ['Πρωινή διάθεση','Γκριγκ',90,12,'grieg',
+  'g2 e2 d2 c2 d2 e2 g2 e2 d2 c2 d1 e1 d1 e1 g2 e2 g2 a2 e2 a2 g2 e2 d2 c4 r2 g2 e2 d2 c2 d2 e2 g2 e2 d2 c2 d1 e1 d1 e1 g2 e2 g2 a2 e2 a2 g2 e2 d2 c4 r2'],
+ ['Στη σπηλιά του βασιλιά','Γκριγκ',118,16,'grieg',
+  'b-2 c#2 d2 e2 f#2 d2 f#4 f2 c#2 f4 e2 c2 e4 b-2 c#2 d2 e2 f#2 d2 f#2 b2 a2 f#2 d2 f#2 a8 b-2 c#2 d2 e2 f#2 d2 f#4 f2 c#2 f4 e2 c2 e4 b-2 c#2 d2 e2 f#2 d2 f#2 b2 a2 f#2 d2 f#2 b8'],
+ ['Νανούρισμα','Μπραμς',84,12,'brahms',
+  'r8 e2 e2 g6 e2 e4 g4 r4 e2 g2 C4 b6 a2 a4 g4 d2 e2 f4 d4 d2 e2 f4 r4 d2 f2 g2 f2 e4 g4 a4 r4 c2 c2 C8 a2 f2 g8 e2 c2 f4 g4 a4 g8 c2 c2 C8 a2 f2 g8 e2 c2 f4 d4 b-4 c8 r4']
+];
+
+const semitones=[0,2,4,7,9];
+for(let pitch=-5;pitch<=24;pitch++){
+ if(!semitones.includes(pitch))semitones.push(pitch);
+}
+const noteNames=['ΝΤΟ','ΝΤΟ♯','ΡΕ','ΡΕ♯','ΜΙ','ΦΑ','ΦΑ♯','ΣΟΛ','ΣΟΛ♯','ΛΑ','ΛΑ♯','ΣΙ'];
+const pitches=semitones.map(n=>noteNames[(n+12)%12]);
+const frequencies=semitones.map(n=>261.625565*2**(n/12));
+function noteLabel(pitch,row){
+ const n=semitones[pitch-1];
+ return pitches[pitch-1]+(Math.floor(n/12)+(row===bass?2:4));
+}
+function readTune(index){
+ const [title,,tempo,steps,source,notes,page]=familiar[index];
+ const result=makeSong(tempo);
+ result.steps=steps;
+ result.title=title;
+ result.source=source;
+ result.page=page;
+ result.chain=true;
+ result.volumes[0]=42;
+ result.volumes[1]=35;
+ result.volumes[2]=30;
+ result.volumes[melody]=95;
+ result.parts=[];
+ result.order=[];
+ let cursor=0;
+ for(const token of notes.split(' ')){
+  const [,letter,accidental,octave,duration]=token.match(/^([a-grA-G])([#b]?)(-?)(\d+)$/);
+  const length=Number(duration);
+  if(letter!=='r'){
+   const base=[0,2,4,5,7,9,11]['cdefgab'.indexOf(letter.toLowerCase())];
+   const offset=base+(letter===letter.toUpperCase()?12:0)-(octave?12:0)+(accidental==='#'?1:accidental==='b'?-1:0);
+   const part=Math.floor(cursor/steps);
+   while(result.parts.length<=part)result.parts.push(blank(steps));
+   result.parts[part][melody][cursor%steps]={pitch:semitones.indexOf(offset)+1,length};
+  }
+  cursor+=length;
+ }
+ while(result.parts.length<Math.ceil(cursor/steps))result.parts.push(blank(steps));
+ if(source==='arion')return arrangeKalamatianos(result);
+ result.parts.forEach((rows,i)=>{
+  result.order.push(i);
+  rows[0][0]=1;
+  rows[1][steps===12?8:4]=1;
+  if(steps===12&&source==='hymn')rows[1][4]=1;
+  if(steps===16)rows[1][12]=rows[0][8]=1;
+  for(let step=0;step<steps;step+=2)rows[2][step]=1;
+ });
+ return result;
+}
+function arrangeKalamatianos(result){
+ // Arion no. 29 has an eight-bar strain and a four-bar strain, each repeated.
+ result.rhythm={name:'Καλαματιανός',meter:'7/8',groups:[3,2,2]};
+ result.volumes=[52,44,28,55,54,38,25,60,46,95];
+ result.parts.forEach((rows,i)=>{
+  const second=i>=8;
+  const cadence=i%4===3;
+  const bassSteps=cadence?[0,4,8,11]:[0,4,6,10];
+  bassSteps.forEach((step,j)=>{
+   const pitch=second&&!cadence?4:1;
+   const length=(bassSteps[j+1]||14)-step;
+   rows[bass][step]={pitch,length};
+  });
+  for(const step of [0,6])rows[0][step]=1;
+  for(const step of [4,10])rows[1][step]=1;
+  for(const step of [0,6,10])rows[2][step]=2;
+  for(const step of [2,8,12])rows[6][step]=2;
+ });
+ result.order=[0,1,2,3,4,5,6,7,0,1,2,3,4,5,6,7,8,9,10,11,8,9,10,11];
+ return result;
+}
+function partLabel(i){
+ return song.title?String(i+1):letters[i];
+}
+function selectPart(i){
+ song.part=i;
+ song.chain=false;
+ render();
+ guide('Μέρος '+partLabel(i),'Πάτα ένα κουτάκι για να αλλάξεις τον ήχο. Πάτα «Όλα μαζί» για να ακούσεις όλο το κομμάτι.');
+}
+function renderMeter(){
+ const {steps,rhythm}=song;
+ const groups=rhythm?.groups||Array(steps/4).fill(2);
+ const colors=['#7b54ec','#e67721','#119683','#3979df'];
+ const starts=[];
+ const accents=[];
+ let position=0;
+ groups.forEach((size,i)=>{
+  starts.push(position);
+  for(let j=0;j<size*2;j++)accents.push(colors[i%colors.length]);
+  position+=size*2;
+ });
+ grid.style.setProperty('--steps',steps);
+ const split=steps>10?starts.slice(1).reduce((a,b)=>Math.abs(a-steps/2)<=Math.abs(b-steps/2)?a:b):0;
+ grid.style.setProperty('--columns',Math.max(split,steps-split));
+ grid.classList.toggle('greek',!!rhythm);
+ $('#meter').hidden=!rhythm;
+ $('#compare').hidden=rhythm?.name!=='Καλαματιανός'||!!song.title;
+ const fuller=rhythm?.fuller?.[song.part];
+ $('#sparse').classList.toggle('selected',!fuller);
+ $('#fuller').classList.toggle('selected',!!fuller);
+ if(rhythm){
+  $('#meterName').textContent=song.title?rhythm.meter:rhythm.name+' · '+rhythm.meter;
+  $('#groups').replaceChildren();
+  groups.forEach((size,i)=>{
+   const group=document.createElement('span');
+   group.textContent=size;
+   group.dataset.start=starts[i];
+   group.style.background=colors[i%colors.length];
+   $('#groups').append(group);
+  });
+ }
+ counts.forEach((count,i)=>{
+  const first=starts.includes(i);
+  count.hidden=i>=steps;
+  count.classList.toggle('beat',first);
+  count.classList.toggle('group',first&&i>0);
+  count.style.setProperty('--accent',accents[i]||'transparent');
+  pads.forEach(line=>{
+   const pad=line[i];
+   pad.hidden=i>=steps;
+   pad.classList.toggle('group',first&&i>0);
+   pad.classList.toggle('second',split>0&&i===split);
+   pad.style.setProperty('--accent',accents[i]||'transparent');
+  });
+ });
+}
+function renderParts(){
+ const long=!!song.title;
+ $('.partButtons').hidden=long;
+ $('#pagePicker').hidden=!long;
+ $('#source').hidden=!long;
+ if(long){
+  $('#pageNumber').textContent=(song.part+1)+' / '+song.parts.length;
+  $('#previous').disabled=song.part===0;
+  $('#next').disabled=song.part===song.parts.length-1;
+  const [edition,url]=scoreSources[song.source];
+  $('#source').href=url;
+  $('#source').title=edition+(song.page?' · '+song.page:'');
+  $('#source').textContent='Παρτιτούρα';
+  $('#tuneTitle').textContent=song.title;
+ }
+ renderMeter();
+ $('#order').textContent=song.chain?(long||song.order.length>8?'Παίζουν όλα':'Παίζουν '+song.order.map(partLabel).join(' · ')):'Όλα μαζί';
+}
+$('#previous').onclick=()=>selectPart(song.part-1);
+$('#next').onclick=()=>selectPart(song.part+1);
+function showFamiliar(){
+ $('#greek').classList.remove('selected');
+ $('#beats').classList.remove('selected');
+ $('#songs').classList.remove('selected');
+ $('#familiar').classList.add('selected');
+ $('#catalog').replaceChildren();
+ familiar.forEach(([title,author],index)=>{
+  const button=labeled($('#catalog'),title);
+  const small=document.createElement('small');
+  small.textContent=author;
+  button.append(small);
+  button.onclick=()=>{
+   $('#examplesBox').close();
+   loadSong(readTune(index));
+   window.scrollTo(0,0);
+   guide(title,'Πάτα Παίξε για να ακούσεις τη μελωδία. Πάτα ένα μωβ κουτάκι για να αλλάξεις τη νότα!');
+  };
+ });
+ $('#catalog').scrollTop=0;
+}
+$('#familiar').onclick=showFamiliar;
+
+const letters='ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ';
+const maxOrderLength=32;
+const durations=[1,2,4,8];
+// The traditional pulse is represented by two pads per eighth note.
+// Each list gives the 1-based positions for
+// low drum, high drum, tambourine, claps, tom, shaker and rim respectively.
+const greekBeats=[
+ ['Ζεϊμπέκικο',76,'9/8',[2,2,2,3], [1,2,5,9,10,13],[4,7,12,15,17],[],[],[],[6,14]],
+ ['Παλιό ζεϊμπέκικο',72,'9/8',[2,2,2,3], [1,9],[3,4,5,7,11,12,13,15,17]],
+ ['Απτάλικο',88,'9/8',[3,2,2,2], [1,7,15],[3,5,9,10,11,13,17,18]],
+ ['Τσιφτετέλι',75,'4/4',[2,2,2,2], [1,9],[3,7,13],[],[],[],[5,11,15]],
+ ['Γρήγορο τσιφτετέλι',125,'4/4',[2,2,2,2], [1,9],[3,7,13],[1,5,9,13],[],[],[5,11,15],[4,8,16]],
+ ['Τσιφτετέλι · Καγκέλια',110,'4/4',[2,2,2,2], [1,4,9,12],[5,7,13,15],[1,5,9,13],[5,13],[],[2,4,6,8,10,12,14,16],[3,8,11,16]],
+ ['Χασάπικο',82,'2/4',[2,2], [1],[5],[1,3,5,7],[],[7],[2,4,6,8]],
+ ['Χασαποσέρβικο',142,'2/4',[2,2], [1,7],[5],[1,3,5,7],[5],[],[2,4,6,8]],
+ ['Συρτάκι · Αργό',78,'2/4',[2,2], [1],[5,8],[1,3,5,7],[],[],[4,6]],
+ ['Συρτάκι · Γρήγορο',154,'2/4',[2,2], [1,4],[5,7],[1,3,5,7],[5],[],[2,6,8]],
+ ['Καρσιλαμάς',112,'9/8',[2,2,2,3], [1,9],[5,7,13,15,17],[],[],[],[6,8,18]],
+ ['Καλαματιανός',96,'7/8',[3,2,2], [1,7],[5,11]],
+ ['Τσάμικος',78,'3/4',[2,2,2], [1],[5,9],[],[],[],[3,7,11]],
+ ['Μπάλος',114,'2/4',[2,2], [1,5],[4,7],[],[],[],[3,8]],
+ ['Συρτός νησιώτικος',104,'2/4',[2,2], [1,4],[5],[1,3,5,7],[],[],[2,6,8],[7]],
+ ['Συρτός χανιώτικος',105,'2/4',[2,2], [1,6],[4,5,7],[1,5],[],[8],[3,7]],
+ ['Πεντοζάλης',148,'2/4',[2,2], [1,5],[4,7],[1,3,5,7],[],[8],[2,6]],
+ ['Μαλεβιζιώτης',156,'2/4',[2,2], [1,4,6],[5,7],[1,5],[],[],[3,7],[2,8]],
+ ['Πωγωνίσιος',86,'4/4',[2,2,2,2], [1,9],[5,7,13],[],[],[],[3,11,15]],
+ ['Ζαγορίσιος',86,'5/4',[4,6], [1,9],[5,7,13],[],[],[],[3,15]],
+ ['Ζωναράδικος',110,'6/8',[3,3], [1,5],[7,9],[],[],[],[3,11]],
+ ['Μαντηλάτος',140,'7/8',[2,2,3], [1],[5,9],[],[],[],[3,7,11,13]],
+ ['Συγκαθιστός',122,'9/8',[2,2,2,3], [1,9,13],[5,15,17],[1,5,9,13],[],[],[3,7,11,15,17],[8,18]],
+ ['Μπαϊντούσκα',126,'5/8',[2,3], [1],[5],[],[],[],[3,7,9]],
+ ['Τικ',104,'5/8',[3,2], [1,7],[5,9]],
+ ['Διπάτ',98,'9/8',[2,3,2,2], [1,5,11],[9,14,17]]
+];
+function greekBeat(index){
+ const [name,tempo,meter,groups,...hits]=greekBeats[index];
+ const result=makeSong(tempo);
+ result.rhythm={name,meter,groups};
+ result.steps=groups.reduce((total,n)=>total+n,0)*2;
+ result.parts=result.parts.map(()=>blank(result.steps));
+ hits.forEach((positions,row)=>{
+  positions.forEach(step=>result.parts[0][row][step-1]=1);
+ });
+ result.volumes=[86,72,48,55,54,38,43,60,80,75];
+ return result;
+}
+function showGreek(){
+ document.querySelectorAll('.tabs button').forEach(button=>button.classList.toggle('selected',button.id==='greek'));
+ $('#catalog').replaceChildren();
+ greekBeats.forEach(([name,,meter,groups],index)=>{
+  const button=labeled($('#catalog'),name);
+  const small=document.createElement('small');
+  small.textContent=meter;
+  button.append(small);
+  button.onclick=()=>{
+   $('#examplesBox').close();
+   loadSong(greekBeat(index));
+   window.scrollTo(0,0);
+   guide(name,name==='Καλαματιανός'
+    ?'Πάτα Παίξε και δοκίμασε το Α και το Β. Στο Β ακούς μικρά χτυπήματα ανάμεσα στα δυνατά.'
+    :'Πάτα Παίξε και μέτρα μαζί με τις χρωματιστές ομάδες. Δοκίμασε να προσθέσεις ένα χτύπημα!');
+  };
+ });
+ $('#catalog').scrollTop=0;
+}
+$('#greek').onclick=showGreek;
+$('#withMelody').onclick=()=>{
+ loadSong(readTune(familiar.findIndex(item=>item[4]==='arion')));
+ guide('Χορός Καλαματιανός','Άκου τη μελωδία πάνω στον ρυθμό. Πάτα το ηχείο στη Μελωδία για να ακούσεις τα κρουστά και το μπάσο.');
+};
+function compareKalamatianos(fuller){
+ if(!!song.rhythm.fuller?.[song.part]===fuller)return;
+ change(()=>{
+  song.rhythm.fuller??={};
+  song.rhythm.fuller[song.part]=fuller;
+  const rows=song.parts[song.part];
+  for(const [row,steps] of [[6,[2,8,12]],[2,[0,6,10]]]){
+   for(const step of steps){
+    if(fuller&&!rows[row][step])rows[row][step]=2;
+    if(!fuller&&rows[row][step]===2)rows[row][step]=0;
+   }
+  }
+ });
+ guide('Καλαματιανός · '+(fuller?'Β':'Α'),fuller?'Το ντέφι τονίζει το 1, το 4 και το 6. Άκου τα μικρά χτυπήματα στα κενά.':'Άκου μόνο τα βασικά χτυπήματα. Μέτρα 1-2-3, 1-2, 1-2.');
+}
+$('#sparse').onclick=()=>compareKalamatianos(false);
+$('#fuller').onclick=()=>compareKalamatianos(true);
+
+const beats=[
+ ['Ποπ',108,'8282 0808 aaaa'],
+ ['Ροκ',126,'82a0 0808 aaaa'],
+ ['Χορός',118,'8888 0808 2222 0808'],
+ ['Χιπ χοπ',90,'8124 0808 aaaa 0008 0000 0101'],
+ ['Ντίσκο',120,'8888 0808 aaaa 0808 0000 5555'],
+ ['Φανκ',104,'9284 0818 aaaa 0008 0000 5151 0402'],
+ ['Ρέγκε',82,'0080 0080 aaaa 0000 0000 5555 0202'],
+ ['Σάμπα',112,'a2a2 0000 aaaa 0000 4812 5555 9249'],
+ ['Λάτιν',100,'8484 0000 2222 0000 0212 aaaa 9244'],
+ ['Σάλσα',116,'8484 0000 0000 0000 2841 5555 4892'],
+ ['Τραπ',144,'8102 0080 aabb 0080 0000 000f'],
+ ['Τέκνο',132,'8888 0000 2222 0808 0000 5555 0202'],
+ ['Χάουζ',124,'8888 0808 2222 0808 0000 1515'],
+ ['Ντραμ εν μπέις',165,'8042 0808 aaaa 0000 0000 5555 0010'],
+ ['Πανκ',158,'a8a8 0808 aaaa 0000 0003 0000 0000 8000'],
+ ['Βαρύ ροκ',136,'c2a3 0808 8888 0000 0003 0000 0000 8000'],
+ ['Στα βήματα',96,'8080 0808 0000 0000 0202 0000 2222'],
+ ['Παλαμάκια',100,'8888 0000 0000 0929 0000 0000 0000 8000'],
+ ['Τρένο',122,'8080 5a5a aaaa 0000 0000 5555'],
+ ['Σταγόνες',78,'8008 0000 0000 0000 0241 1010 1002'],
+ ['Καρδιά',75,'c0c0 0000 0000 0000 0000 0000 0202'],
+ ['Καρναβάλι',134,'8888 2525 0000 0808 4444 aaaa 9249'],
+ ['Σπαστός ρυθμός',110,'9240 0849 8888 0000 0000 5555 0002'],
+ ['Τύμπανα στη ζούγκλα',105,'8208 0000 0000 0000 2945 5555 4120']
+];
+// Four sections per song. Each pair is a bass line and a melody, in 16 steps.
+const sequences=[
+ ['Πρωινή βόλτα',0,'ΑΒΓΔ',
+ '1...1...4...4... 1...3..4....3...','5...5...3...3... 5...4...3.2.1...','4...4...5...5... 2.3.4...5...4...','1.......1....... 3...2...1.......'],
+ ['Ροκ στο γκαράζ',1,'ΑΑΒΓΒΔ',
+ '1.....1.1.1..... 3.......4...3...','4.....4.4.4..... 4..5..4.3.......','5...4...3...2... 5...4...3.2.3...','1.......1....... 1...............'],
+ ['Χορός στο φεγγάρι',2,'ΑΒΑΓΔ',
+ '..1...1...1...1. ..1.3...4.3.2...','..5...5...5...5. ..5.4...3...4...','..4...4...4...4. 3...4...5..4..3.','..1...1...1...1. 2...1.......1...'],
+ ['Γάτα με πατίνι',3,'ΑΒΓΒΔ',
+ '1......1..3...4. ....3..4.5......','5....5..3....3.. 5.4...3....2....','4..4....2..2.... 2...4..2.3..4...','1.......1....... 1...3..2.1......'],
+ ['Ντίσκο φωτάκια',4,'ΑΒΓΔ',
+ '1.1...3.4.4...3. 1...3...5...3...','5.5...4.3.3...4. 5...4...3...2...','4.4...2.5.5...3. 4.5.4...3.4.3...','1...1...1...1... 2...3...1.......'],
+ ['Σκανταλιά',5,'ΑΒΑΓΔ',
+ '1..1..3.4....1.. ...3.4..5..4.3..','2..2..4.5....2.. 4.2..4..3..2....','3..3..4.5....4.. 5..5.4..3..2.3..','1....1..1....... 3..2....1.......'],
+ ['Στην παραλία',6,'ΑΒΓΔ',
+ '1.......3...4... ..3...4...3...1.','5.......4...3... ..5...4...3...2.','2.......4...5... ..2...3...4...5.','1.......1....... ..3...2...1.....'],
+ ['Μικρό καρναβάλι',7,'ΑΒΒΓΔ',
+ '1..1..3.4...1... 3.4.5..3..2.3...','4..4..2.5...4... 4..2..4.5.4.3...','5..5..4.3...2... 5...4.5.4...2...','1..1..3.1....... 3.2.1.......1...'],
+ ['Ταξίδι με τρένο',18,'ΑΒΓΔ',
+ '1...1...1...3... 1.2.3.4.3.2.1...','4...4...4...2... 4.3.2.3.4.3.2...','5...5...4...3... 5..4..3.4..3..2.','1.......1....... 3...2...1.......'],
+ ['Ρομπότ σε τροχιά',11,'ΑΒΓΒΔ',
+ '1.1.1.1.1.1.1.1. 1..1..3..3..4...','3.3.3.3.3.3.3.3. 3..3..5..5..4...','4.4.4.4.5.5.5.5. 4.3.4.3.5.4.5.4.','1.1.1.1.1....... 3..2..1.........'],
+ ['Το κρυμμένο νησί',8,'ΑΒΓΔ',
+ '1...3...4...1... 5......4..3.2...','5...4...3...2... 3......2..1.2...','4...2...5...4... 4..3..2.4..5....','1.......1....... 3...2...1.......'],
+ ['Βροχή στο τζάμι',19,'ΑΒΓΔ',
+ '1.......5....... 1...3...5...3...','4.......2....... 4...2...4...2...','5.......3....... 5...4...3...2...','1............... 1...............'],
+ ['Πύραυλος',13,'ΑΒΑΓΔ',
+ '1.......1...3... 3.4.3...1.2.3...','4.......4...2... 4.5.4...2.3.4...','5...4...3...2... 5.4.3.2.3.4.5...','1.......1....... 3.2.1...........'],
+ ['Κυνηγητό',14,'ΑΒΓΔ',
+ '1.1.1.1.3.3.3.3. 1.3.4.3.1...3...','4.4.4.4.2.2.2.2. 4.2.4.2.4...5...','5.5.4.4.3.3.2.2. 5...4...3...2...','1.1.1.1.1....... 3.2.1...........'],
+ ['Στη ζούγκλα',23,'ΑΒΓΔ',
+ '1.....3...4...1. 1..3..4.3..1....','5.....4...3...2. 5..4..3.2..3....','4.....2...5...4. 4.2.4...5..4..2.','1.......1....... 3...2...1.......'],
+ ['Ώρα για ύπνο',20,'ΑΒΓΔ',
+ '1.......3....... 3...2...1.......','4.......2....... 4...3...2.......','5.......4....... 5...4...3...2...','1............... 1...............']
+];
+function blank(steps=16){
+ return names.map(()=>Array(steps).fill(0));
+}
+function makeSong(tempo){
+ return {tempo,steps:16,parts:Array.from(letters.slice(0,4),()=>blank()),order:[0],part:0,chain:false,
+  mutes:names.map(()=>false),volumes:names.map((_,i)=>i===bass?80:75)};
+}
+function drums(index){
+ const rows=blank();
+ beats[index][2].split(' ').forEach((bits,row)=>{
+  const mask=parseInt(bits,16);
+  rows[row]=rows[row].map((_,step)=>(mask>>(15-step))&1);
+ });
+ return rows;
+}
+function example(index,full=false){
+ const entry=full?sequences[index]:null;
+ const beat=full?entry[1]:index;
+ const result=makeSong(beats[beat][1]);
+ result.parts[0]=drums(beat);
+ if(!full)return result;
+ result.chain=true;
+ result.order=Array.from(entry[2],letter=>letters.indexOf(letter));
+ entry.slice(3).forEach((pair,part)=>{
+  const rows=drums(beat);
+  if(part===0)rows[3].fill(0);
+  if(part===2)rows[7][0]=1;
+  if(part===3){
+   rows[4][14]=rows[4][15]=1;
+   rows[2][14]=0;
+  }
+  pair.split(' ').forEach((line,i)=>{
+   rows[bass+i]=Array.from(line,(note,step)=>{
+    if(note==='.')return 0;
+    const gap=line.slice(step+1).search(/[1-5]/)+1||16-step;
+    return {pitch:Number(note),length:durations.filter(n=>n<=gap).at(-1)};
+   });
+  });
+  result.parts[part]=rows;
+ });
+ return result;
+}
+function restoreSong(old){
+ if(old.parts)return {steps:16,...structuredClone(old)};
+ const result=makeSong(old.tempo);
+ [0,1,2,bass,melody].forEach((row,i)=>{
+  result.parts[0][row]=old.rows[i].map(value=>row>=bass&&value?{pitch:value,length:2}:value);
+  result.mutes[row]=old.mutes[i];
+ });
+ return result;
+}
+let song=example(0,true);
+song.chain=false;
+
+const historyStack=[];
+const pads=[],mutes=[],volumes=[],labels=[];
+const grid=$('#grid');
+function addButton(container,cls,label){
+ const button=document.createElement('button');
+ button.className=cls;
+ button.setAttribute('aria-label',label);
+ container.append(button);
+ return button;
+}
+function labeled(container,text,cls=''){
+ const button=addButton(container,cls,text);
+ button.textContent=text;
+ return button;
+}
+const counts=Array.from({length:20},(_,i)=>{
+ const count=document.createElement('div');
+ count.className='count'+(i%4===0?' beat':'')+(i&&i%4===0?' group':'');
+ count.textContent=i+1;
+ grid.append(count);
+ return count;
+});
+grid.prepend(document.createElement('div'));
+names.forEach((name,row)=>{
+ const head=document.createElement('div');
+ head.className='instrument';
+ grid.append(head);
+ const listen=addButton(head,'listen','Άκου '+name);
+ const canvas=document.createElement('canvas');
+ canvas.width=canvas.height=128;
+ instrument(canvas,row);
+ const label=document.createElement('span');
+ labels.push(label);
+ listen.append(canvas,label);
+ listen.onclick=()=>{
+  preview(row,row>=bass?{pitch:1,length:2}:1);
+  guide(label.textContent,'Πάτα ένα κουτάκι για να βάλεις τον ήχο. Σύρε τη μπάρα δίπλα στο όργανο για να αλλάξεις την ένταση.');
+ };
+ const volume=document.createElement('input');
+ volume.type='range';
+ volume.className='volume';
+ volume.setAttribute('aria-label','Ένταση '+name);
+ volume.style.setProperty('--color',colors[row][0]);
+ head.append(volume);
+ volumes.push(volume);
+ volume.oninput=()=>{
+  if(!volume.editing)remember();
+  volume.editing=true;
+  song.volumes[row]=Number(volume.value);
+  volume.title='Ένταση '+volume.value+'%';
+  $('#undo').disabled=false;
+  updateGain(row);
+ };
+ volume.onchange=()=>{
+  volume.editing=false;
+  guide(label.textContent+' · '+volume.value+'%','Σύρε προς τα δεξιά για πιο δυνατό ήχο ή προς τα αριστερά για πιο χαμηλό.');
+ };
+ const mute=addButton(head,'mute','Σίγαση '+name);
+ mutes.push(mute);
+ mute.onclick=()=>{
+  change(()=>{
+   song.mutes[row]=!song.mutes[row];
+   if(song.mutes[row]) silence(row);
+  });
+  guide(label.textContent,song.mutes[row]?'Η σειρά είναι ήσυχη. Πάτα το ηχείο για να την ακούσεις ξανά.':'Τώρα ακούς ξανά αυτή τη σειρά.');
+ };
+ pads.push(counts.map((_,step)=>{
+  const pad=addButton(grid,'pad'+(row>=bass?' note':'')+(step&&step%4===0?' group':''),name+' '+(step+1));
+  pad.dataset.step=step+1;
+  ['color','shade','pale','light'].forEach((key,i)=>pad.style.setProperty('--'+key,colors[row][i]));
+  pad.onclick=()=>{
+   const value=song.parts[song.part][row][step];
+   if(row>=bass)editNote(row,step,value);
+   else setPad(song.part,row,step,value?0:1);
+  };
+  return pad;
+ }));
+});
+let targetNote,length=2;
+const durationButtons=[1,2,3,4,6,8,12,16].map(n=>{
+ const button=labeled($('.durations'),String(n));
+ const line=document.createElement('i');
+ line.style.width=(10+n*3)+'px';
+ button.append(line);
+ button.onclick=()=>{
+  length=n;
+  showDuration();
+ };
+ return button;
+});
+function showDuration(){
+ durationButtons.forEach(button=>{
+  const n=Number(button.textContent);
+  button.classList.toggle('selected',n===length);
+  button.hidden=!song.title&&!durations.includes(n);
+ });
+}
+function editNote(row,step,value){
+ targetNote={part:song.part,row,step};
+ $('#extraPitches').querySelectorAll('button').forEach((button,i)=>button.textContent=noteLabel(i+6,row));
+ length=value?.length||2;
+ $('#notes h2').textContent=names[row]+' · Κουτάκι '+(step+1);
+ $('#erase').hidden=!value;
+ document.querySelectorAll('.choices button').forEach((button,i)=>button.style.outline=value?.pitch===i+1?'3px solid #292343':'');
+ showDuration();
+ $('#morePitches').open=value?.pitch>5;
+ $('#notes').showModal();
+}
+pitches.forEach((pitch,i)=>{
+ const button=labeled(i<5?$('.choices'):$('#extraPitches'),i<5?pitch:noteLabel(i+1,melody));
+ button.style.background=['#d7436a','#b15b0a','#008578','#2771d7','#7543d7'][i]||'#6550b8';
+ button.onclick=()=>{
+  $('#notes').close();
+  setPad(targetNote.part,targetNote.row,targetNote.step,{pitch:i+1,length});
+ };
+});
+$('#erase').onclick=()=>{
+ $('#notes').close();
+ setPad(targetNote.part,targetNote.row,targetNote.step,0);
+};
+function guide(title,hint){
+ $('#title').textContent=title;
+ $('#hint').textContent=hint;
+}
+const partButtons=Array.from(letters,(letter,i)=>{
+ const button=labeled($('.partButtons'),letter);
+ button.onclick=()=>selectPart(i);
+ $('#addPart').before(button);
+ return button;
+});
+$('#addPart').onclick=()=>{
+ if(playing)toggle();
+ change(()=>{
+  song.part=song.parts.length;
+  song.parts.push(blank(song.steps));
+  song.chain=false;
+  song.order.push(song.part);
+ });
+ guide('Νέο μέρος '+partLabel(song.part),'Πάτα τα κουτάκια για να φτιάξεις τον ρυθμό σου. Με το «Όλα μαζί» θα το ακούσεις στο τέλος.');
+};
+function sequence(){
+ return song.chain?song.order:[song.part];
+}
+function render(){
+ $('#tempo').value=$('#rate').value=song.tempo;
+ $('#undo').disabled=!historyStack.length;
+ partButtons.forEach((button,i)=>{
+  button.hidden=i>=song.parts.length;
+  button.classList.toggle('selected',i===song.part);
+  button.classList.toggle('used',song.order.includes(i));
+ });
+ $('#addPart').disabled=song.parts.length>=letters.length||song.order.length>=maxOrderLength;
+ $('#order').setAttribute('aria-pressed',song.chain);
+ renderParts();
+ mutes.forEach((button,row)=>{
+  const name=song.rhythm&&row<3?['Ντουμ','Τακ','Ντέφι'][row]:names[row];
+  labels[row].textContent=name;
+  labels[row].parentElement.setAttribute('aria-label','Άκου '+name);
+  volumes[row].setAttribute('aria-label','Ένταση '+name);
+  button.setAttribute('aria-label','Σίγαση '+name);
+  volumes[row].value=song.volumes[row];
+  volumes[row].title='Ένταση '+volumes[row].value+'%';
+  updateGain(row);
+  button.setAttribute('aria-pressed',song.mutes[row]);
+  button.innerHTML=icon(song.mutes[row]?'off':'sound');
+  button.title=song.mutes[row]?'Άνοιξε τον ήχο':'Κλείσε τον ήχο';
+  pads[row].forEach((pad,step)=>{
+   const value=song.parts[song.part][row][step];
+   pad.classList.toggle('on',!!value);
+   pad.classList.toggle('silent',song.mutes[row]);
+   pad.setAttribute('aria-pressed',!!value);
+   pad.textContent=row>=bass&&value?pitches[value.pitch-1]:'';
+   pad.style.setProperty('--length',value?.length?Math.min(90,10+10*value.length)+'%':'0%');
+   pad.setAttribute('aria-label',name+' '+(step+1));
+   pad.title=name+' '+(step+1)+(value?.length?' · '+noteLabel(value.pitch,row)+' · '+value.length+' βήματα':'');
+  });
+ });
+}
+function remember(){
+ historyStack.push(structuredClone(song));
+ if(historyStack.length>80)historyStack.shift();
+}
+function change(edit){
+ remember();
+ edit();
+ render();
+}
+function setPad(part,row,step,value){
+ change(()=>{
+  song.parts[part][row][step]=value;
+  if(value&&!song.order.includes(part)&&song.order.length<maxOrderLength)song.order.push(part);
+  if(value)song.mutes[row]=false;
+ });
+ if(value&&!playing)preview(row,value);
+ guide(value?'Έβαλες ήχο!':'Έσβησες έναν ήχο!',playing?'Άκου τη διαφορά όταν το πλαίσιο περάσει από το κουτάκι σου.':'Πάτα Παίξε για να ακούσεις τον ρυθμό σου.');
+}
+function loadSong(next){
+ const restart=playing;
+ if(restart)toggle();
+ change(()=>song=next);
+ if(restart)toggle();
+}
+$('#undo').onclick=()=>{
+ const previous=historyStack.pop();
+ if(playing) silence();
+ song=previous;
+ render();
+ guide('Ένα βήμα πίσω','Πάτα ξανά Αναίρεση για να γυρίσεις ακόμα πιο πίσω.');
+};
+$('#clear').onclick=()=>{
+ $('#clearPart').textContent='Καθάρισε μόνο το μέρος '+partLabel(song.part);
+ $('#resetBox').showModal();
+};
+$('#newSong').onclick=()=>{
+ $('#resetBox').close();
+ if(playing)toggle();
+ silence();
+ change(()=>song=makeSong(108));
+ window.scrollTo(0,0);
+ guide('Φτιάξε το δικό σου κομμάτι!','Πάτα τα κουτάκια 1, 5, 9 και 13 στη Μπότα. Μετά πάτα Παίξε.');
+};
+$('#clearPart').onclick=()=>{
+ $('#resetBox').close();
+ change(()=>{
+  song.parts[song.part]=blank(song.steps);
+  if(song.rhythm?.fuller)delete song.rhythm.fuller[song.part];
+  silence();
+ });
+ guide('Καθάρισες το μέρος '+partLabel(song.part),'Πάτα μερικά κουτάκια στην πρώτη σειρά. Μετά πάτα Παίξε.');
+};
+$('#order').onclick=()=>{
+ if(!song.title&&!song.chain&&song.order.length===1){
+  $('#arrange').click();
+  return;
+ }
+ song.chain=!song.chain;
+ if(song.chain)position=0;
+ render();
+ guide(song.chain?'Όλα μαζί':'Μόνο το μέρος '+partLabel(song.part),song.chain?'Άκου τα μέρη στη σειρά. Πάτα ένα γράμμα για να παίξει μόνο εκείνο.':'Πάτα «Όλα μαζί» για να ακούσεις όλη τη σειρά.');
+};
+let draft=[];
+function showOrder(){
+ $('#chain').replaceChildren();
+ draft.forEach((part,i)=>{
+  const button=labeled($('#chain'),partLabel(part));
+  button.onclick=()=>{
+   draft.splice(i,1);
+   showOrder();
+  };
+ });
+ $('#applyOrder').disabled=!draft.length;
+ $('.orderEdit').querySelectorAll('button').forEach(button=>button.disabled=draft.length>=maxOrderLength);
+}
+$('#arrange').onclick=()=>{
+ draft=song.order.slice();
+ $('.orderEdit').replaceChildren();
+ song.parts.forEach((_,i)=>{
+  labeled($('.orderEdit'),'+ '+partLabel(i)).onclick=()=>{
+   draft.push(i);
+   showOrder();
+  };
+ });
+ const next=(song.part+1)%song.parts.length;
+ $('#copyPart').textContent='Αντίγραψε το '+partLabel(song.part)+' στο '+partLabel(next);
+ $('#copyPart').disabled=song.parts[next].some(row=>row.some(Boolean));
+ showOrder();
+ $('#arrangement').showModal();
+};
+
+$('#applyOrder').onclick=()=>{
+ change(()=>{
+  song.order=draft.slice();
+  song.chain=true;
+  song.part=song.order[0];
+ });
+ $('#arrangement').close();
+ guide('Η σειρά σου είναι έτοιμη!','Πάτα Παίξε για να ακούσεις τα μέρη με τη σειρά που διάλεξες.');
+};
+$('#copyPart').onclick=()=>{
+ change(()=>{
+  const other=(song.part+1)%song.parts.length;
+  song.parts[other]=structuredClone(song.parts[song.part]);
+  if(song.rhythm?.fuller)song.rhythm.fuller[other]=song.rhythm.fuller[song.part];
+  song.part=other;
+  song.chain=false;
+  if(!song.order.includes(other)&&song.order.length<maxOrderLength)song.order.push(other);
+ });
+ $('#arrangement').close();
+ guide('Αντίγραφο στο μέρος '+partLabel(song.part),'Άλλαξε μερικά κουτάκια και πάτα «Όλα μαζί» για να ακούσεις τη διαφορά.');
+};
+function chooseExample(index,full){
+ $('#examplesBox').close();
+ loadSong(example(index,full));
+ window.scrollTo(0,0);
+ guide((full?sequences:beats)[index][0],full?'Πάτα Παίξε για να ακούσεις τα μέρη στη σειρά. Πάτα ένα γράμμα για να δουλέψεις μόνο σε αυτό.':'Πάτα Παίξε και πρόσθεσε μια νότα στο Μπάσο ή στη Μελωδία.');
+}
+function catalog(full){
+ $('#greek').classList.remove('selected');
+ $('#familiar').classList.remove('selected');
+ $('#beats').classList.toggle('selected',!full);
+ $('#songs').classList.toggle('selected',full);
+ $('#catalog').replaceChildren();
+ if(!full)labeled($('#catalog'),'Ελληνικοί ρυθμοί →','greekLink').onclick=showGreek;
+ (full?sequences:beats).forEach((item,index)=>{
+  const button=labeled($('#catalog'),item[0]);
+  const small=document.createElement('small');
+  small.textContent=full?item[2]:item[1];
+  button.append(small);
+  button.onclick=()=>chooseExample(index,full);
+ });
+ $('#catalog').scrollTop=0;
+}
+$('#examples').onclick=()=>{
+ showGreek();
+ $('#examplesBox').showModal();
+};
+$('#beats').onclick=()=>catalog(false);
+$('#songs').onclick=()=>catalog(true);
+document.querySelectorAll('[data-style]').forEach(button=>button.onclick=()=>chooseExample(Number(button.dataset.style),false));
+$('#tempo').oninput=event=>{
+ if(!editingTempo)remember();
+ editingTempo=true;
+ song.tempo=Number(event.target.value);
+ $('#rate').value=song.tempo;
+ $('#undo').disabled=false;
+};
+let editingTempo=false;
+$('#tempo').onchange=()=>{
+ editingTempo=false;
+ guide('Πόσο γρήγορα παίζουμε;','Σύρε προς τα δεξιά για πιο γρήγορο ρυθμό ή προς τα αριστερά για πιο αργό.');
+};
+document.querySelectorAll('.close').forEach(button=>button.onclick=()=>button.closest('dialog').close());
+$('#help').onclick=()=>$('#helpBox').showModal();
+
+// The same short, original synthesized sounds power playback and WAV export.
+const sampleRate=44100;
+function synth(row,note=1){
+ const duration=[.38,.22,.11,.25,.34,.1,.09,1.3,3.8,3.8][row];
+ const data=new Float32Array(Math.round(sampleRate*duration));
+ let phase=0,previous=0;
+ for(let i=0;i<data.length;i++){
+  const t=i/sampleRate;
+  const noise=Math.random()*2-1;
+  let sample=0;
+  if(row===0){
+   phase+=2*Math.PI*(50+125*Math.exp(-t*40))/sampleRate;
+   sample=.75*Math.sin(phase)*Math.exp(-t*11);
+  }else if(row===1){
+   sample=.32*noise*Math.exp(-t*19)+.34*Math.sin(2*Math.PI*180*t)*Math.exp(-t*28);
+  }else if(row===2){
+   sample=.13*(noise-previous)*Math.exp(-t*42);
+  }else if(row===3){
+   const burst=t<.045?t% .015:t-.045;
+   sample=.26*(noise-previous)*Math.exp(-burst*(t<.045?130:26));
+  }else if(row===4){
+   phase+=2*Math.PI*(118+85*Math.exp(-t*35))/sampleRate;
+   sample=.56*Math.sin(phase)*Math.exp(-t*13);
+  }else if(row===5){
+   sample=.17*(noise-previous)*Math.min(1,t*75)*Math.exp(-t*36);
+  }else if(row===6){
+   sample=.38*(Math.sin(t*5300)+.42*Math.sin(t*9300))*Math.exp(-t*65);
+  }else if(row===7){
+   sample=.12*(noise-previous)*Math.exp(-t*3.5);
+  }else{
+   phase=2*Math.PI*frequencies[note-1]*t/(row===bass?4:1);
+   sample=row===bass
+    ?.42*(Math.sin(phase)+.45*Math.sin(phase*2)+.18*Math.sin(phase*3))*Math.exp(-t*1.6)
+    :.29*(Math.sin(phase)+.32*Math.sin(phase*2)+.11*Math.sin(phase*3))*Math.exp(-t*2.7);
+  }
+  previous=noise;
+  data[i]=sample*Math.min(1,t*400,(duration-t)*100);
+ }
+ return data;
+}
+// Two membrane strikes and a short jingle for the Greek percussion kit.
+function percussion(row){
+ const data=new Float32Array(Math.round(sampleRate*[.36,.18,.23][row]));
+ let phase=0,previous=0;
+ for(let i=0;i<data.length;i++){
+  const t=i/sampleRate;
+  const noise=Math.random()*2-1;
+  const high=noise-previous;
+  previous=noise;
+  const tone=row===0?102+45*Math.exp(-t*60):350+180*Math.exp(-t*95);
+  phase+=2*Math.PI*tone/sampleRate;
+  let sample;
+  if(row===0){
+   sample=.72*Math.sin(phase)*Math.exp(-t*12)+.19*Math.sin(phase*1.65)*Math.exp(-t*32)+.12*high*Math.exp(-t*100);
+  }else if(row===1){
+   sample=.36*Math.sin(phase)*Math.exp(-t*38)+.25*Math.sin(phase*2.7)*Math.exp(-t*47)+.18*high*Math.exp(-t*58);
+  }else{
+   sample=.14*high*Math.exp(-t*19);
+   for(const hz of [2460,3280,5210,5630,6780])sample+=.047*Math.sin(2*Math.PI*hz*t)*Math.exp(-t*17);
+  }
+  data[i]=sample*Math.min(1,t*1200,(data.length-i)/500);
+ }
+ return data;
+}
+const greekSounds=[0,1,2].map(percussion);
+let greekBuffers;
+function sampleFor(row,value,bank,kit){
+ if(song.rhythm&&row<kit.length)return kit[row];
+ return bank[row][(value.pitch||1)-1];
+}
+function toBuffer(data){
+ const buffer=audioContext.createBuffer(1,data.length,sampleRate);
+ buffer.copyToChannel(data,0);
+ return buffer;
+}
+
+const sounds=names.map((_,row)=>row>=bass?frequencies.map((_,i)=>synth(row,i+1)):[synth(row)]);
+let audioContext,buffers,channels,playing=false,timer,frame,nextTime,nextStep,position;
+const active=new Set();
+const queue=[];
+function updateGain(row){
+ if(channels)channels[row].gain.setTargetAtTime(song.volumes[row]/100,audioContext.currentTime,.005);
+}
+function enableAudio(){
+ if(!audioContext){
+  audioContext=new AudioContext();
+  channels=names.map((_,row)=>{
+   const gain=audioContext.createGain();
+   gain.gain.value=song.volumes[row]/100;
+   gain.connect(audioContext.destination);
+   return gain;
+  });
+  buffers=sounds.map(bank=>bank.map(toBuffer));
+  greekBuffers=greekSounds.map(toBuffer);
+ }
+ if(audioContext.state!=='running')audioContext.resume();
+}
+function strikeGain(row,value,step){
+ if(song.rhythm?.name!=='Καλαματιανός')return 1;
+ if(value===2)return row===2?.62:.7;
+ if(row===1&&step===4)return .7;
+ if(row===0&&step===6)return .86;
+ return 1;
+}
+function playSound(row,value,time,step){
+ const source=audioContext.createBufferSource();
+ source.buffer=sampleFor(row,value,buffers,greekBuffers);
+ source.start(time);
+ if(value.length){
+  const envelope=audioContext.createGain();
+  const end=time+value.length*15/song.tempo;
+  envelope.gain.setValueAtTime(1,end-.025);
+  envelope.gain.linearRampToValueAtTime(0,end);
+  source.connect(envelope).connect(channels[row]);
+  source.stop(end);
+ }else{
+  const gain=strikeGain(row,value,step);
+  if(gain===1)source.connect(channels[row]);
+  else{
+   const accent=audioContext.createGain();
+   accent.gain.value=gain;
+   source.connect(accent).connect(channels[row]);
+  }
+ }
+ const entry={row,source};
+ active.add(entry);
+ source.onended=()=>active.delete(entry);
+}
+function silence(row){
+ for(const entry of active){
+  if(row===undefined||entry.row===row)entry.source.stop();
+ }
+}
+function preview(row,value){
+ enableAudio();
+ playSound(row,value,audioContext.currentTime);
+}
+function schedule(){
+ const now=audioContext.currentTime;
+ if(nextTime<now)nextTime=now;
+ while(nextTime<now+.065){
+  const order=sequence();
+  position%=order.length;
+  const part=order[position];
+  song.parts[part].forEach((line,row)=>{
+   if(!song.mutes[row]&&line[nextStep])playSound(row,line[nextStep],nextTime,nextStep);
+  });
+  queue.push({time:nextTime,step:nextStep,part});
+  nextStep=(nextStep+1)%song.steps;
+  if(!nextStep)position=(position+1)%order.length;
+  nextTime+=15/song.tempo;
+ }
+}
+function highlight(step,part){
+ const groups=$('#groups').children;
+ for(let i=0;i<groups.length;i++){
+  const start=Number(groups[i].dataset.start);
+  groups[i].classList.toggle('sounding',step>=start&&step<start+Number(groups[i].textContent)*2);
+ }
+ partButtons.forEach((button,i)=>button.classList.toggle('sounding',i===part));
+ if(song.chain&&part!==undefined&&song.part!==part){
+  song.part=part;
+  render();
+ }
+ counts.forEach((count,i)=>{
+  count.classList.toggle('now',step===i);
+  pads.forEach(line=>line[i].classList.toggle('now',step===i));
+ });
+}
+function animate(){
+ while(queue.length&&queue[0].time<=audioContext.currentTime){
+  const tick=queue.shift();
+  highlight(tick.step,tick.part);
+ }
+ frame=requestAnimationFrame(animate);
+}
+
+function toggle(){
+ playing=!playing;
+ $('#play').classList.toggle('running',playing);
+ $('#play').innerHTML=playing?icon('stop')+'Σταμάτα':icon('play')+'Παίξε';
+ if(playing){
+  enableAudio();
+  nextStep=0;
+  position=0;
+  nextTime=audioContext.currentTime+.025;
+  schedule();
+  timer=setInterval(schedule,20);
+  animate();
+  guide('Άκου τον ρυθμό σου!','Το πλαίσιο δείχνει τι παίζει τώρα. Πάτα ένα κουτάκι για να προσθέσεις ή να σβήσεις έναν ήχο.');
+ }else{
+  clearInterval(timer);
+  cancelAnimationFrame(frame);
+  queue.length=0;
+  silence();
+  highlight(-1);
+  guide('Τι θα αλλάξεις;','Πάτα ένα κουτάκι στη Μελωδία και διάλεξε νότα. Μετά πάτα Παίξε.');
+ }
+}
+$('#play').onclick=toggle;
+$('#play').innerHTML=icon('play')+'Παίξε';
+window.addEventListener('pagehide',()=>{if(playing)toggle()});
+function wav(){
+ const stepSamples=15*sampleRate/song.tempo;
+ const order=song.chain?song.order:Array(4).fill(song.part);
+ const length=Math.ceil(song.steps*order.length*stepSamples+sampleRate*4);
+ const mix=new Float32Array(length);
+ order.forEach((part,index)=>{
+  song.parts[part].forEach((line,row)=>{
+   if(song.mutes[row])return;
+   line.forEach((value,step)=>{
+    if(!value||step>=song.steps)return;
+    const start=Math.round((index*song.steps+step)*stepSamples);
+    const data=sampleFor(row,value,sounds,greekSounds);
+    const end=value.length?Math.min(data.length,Math.round(value.length*stepSamples)):data.length;
+    const level=strikeGain(row,value,step)*song.volumes[row]/100;
+    for(let i=0;i<end;i++){
+     const fade=value.length?Math.min(1,(end-i)/(.025*sampleRate)):1;
+     mix[start+i]+=data[i]*fade*level;
+    }
+   });
+  });
+ });
+ const bytes=new DataView(new ArrayBuffer(44+length*2));
+ function label(offset,value){
+  for(let i=0;i<value.length;i++)bytes.setUint8(offset+i,value.charCodeAt(i));
+ }
+ label(0,'RIFF');
+ bytes.setUint32(4,36+length*2,true);
+ label(8,'WAVEfmt ');
+ bytes.setUint32(16,16,true);
+ bytes.setUint16(20,1,true);
+ bytes.setUint16(22,1,true);
+ bytes.setUint32(24,sampleRate,true);
+ bytes.setUint32(28,sampleRate*2,true);
+ bytes.setUint16(32,2,true);
+ bytes.setUint16(34,16,true);
+ label(36,'data');
+ bytes.setUint32(40,length*2,true);
+ for(let i=0;i<length;i++)bytes.setInt16(44+i*2,32767*Math.max(-1,Math.min(1,mix[i])),true);
+ return new Blob([bytes],{type:'audio/wav'});
+}
+const storageKey='groovelab-kids-v1';
+let saved=[];
+function library(){
+ $('#message').textContent='';
+ try{
+  saved=JSON.parse(localStorage.getItem(storageKey)||'[]');
+ }catch{
+  $('#message').textContent='Δεν μπορώ να ανοίξω τα αποθηκευμένα κομμάτια. Μπορείς να κατεβάσεις το δικό σου ως WAV.';
+ }
+ $('#name').value='Κομμάτι '+(saved.length+1);
+ $('#saved').replaceChildren();
+ saved.forEach(item=>{
+  const button=addButton($('#saved'),'outline',item.name);
+  button.append(item.name,document.createTextNode('Άνοιγμα'));
+  button.onclick=()=>{
+   loadSong(restoreSong(item.song));
+   $('#library').close();
+   guide(item.name,'Πάτα Παίξε για να ακούσεις το κομμάτι σου!');
+  };
+ });
+ $('#library').showModal();
+}
+$('#open').onclick=$('#save').onclick=library;
+$('#store').onsubmit=event=>{
+ event.preventDefault();
+ const name=$('#name').value.trim();
+ if(!name){
+  $('#name').focus();
+  return;
+ }
+ try{
+  localStorage.setItem(storageKey,JSON.stringify([{name,song},...saved]));
+  $('#library').close();
+  guide('Αποθηκεύτηκε!','Θα βρεις το «'+name+'» στα Κομμάτια μου σε αυτή τη συσκευή.');
+ }catch{
+  $('#message').textContent='Η αποθήκευση δεν έγινε. Πάτα Κατέβασε το κομμάτι μου για να το κρατήσεις ως WAV.';
+ }
+};
+$('#download').onclick=()=>{
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(wav());
+ link.download=($('#name').value.trim()||'GrooveLab')+'.wav';
+ link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+};
+render();
+</script>
+</body>
+</html>

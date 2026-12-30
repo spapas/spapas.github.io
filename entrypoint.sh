@@ -21,6 +21,7 @@ pelican content -o output2 -s ghconf2.py
 
 # Preserve the standalone GrooveLab app in the GitHub Pages output.
 install -Dm644 content/images/groovelab.html output/images/groovelab.html
+install -Dm644 content/images/groovelab-kids.html output/images/groovelab-kids.html
 
 echo 'Publishing to GitHub Pages master 📤 '
 pushd output
